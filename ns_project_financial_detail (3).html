@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Columbia University – Non-Sponsored Project Financial Report – Detail</title>
+<style>
+html { zoom: 1.25; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #111;
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+#report-panel {
+  flex: 1 1 auto;
+  background: #fff;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 12px;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+  gap: 8px;
+}
+.nav-bar a {
+  color: #00419e;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.nav-bar a:hover { text-decoration: underline; }
+
+.top-header {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 10px 2px;
+}
+.logo-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 160px;
+  flex-shrink: 0;
+}
+.logo-img {
+  width: 28px;
+  height: auto;
+}
+.logo-crown {
+  font-size: 20px;
+  color: #003087;
+  line-height: 1;
+  margin-top: 2px;
+}
+.logo-text .cu-name {
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #003087;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+.logo-text .cu-sub {
+  font-size: 6.5px;
+  color: #003087;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.center-titles {
+  flex: 1;
+  text-align: center;
+  line-height: 1.3;
+}
+.center-titles .fds {
+  font-size: 9px;
+  color: #444;
+  font-style: italic;
+}
+.center-titles .t1 { font-size: 12px; font-weight: bold; }
+.center-titles .t2 { font-size: 11px; font-weight: bold; }
+.center-titles .t3 { font-size: 10px; font-weight: bold; }
+.run-info {
+  text-align: right;
+  font-size: 9.5px;
+  color: #111;
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.meta-block {
+  padding: 3px 12px 3px;
+  font-size: 9px;
+  line-height: 1.4;
+  display: flex;
+  gap: 40px;
+}
+.meta-col { display: flex; flex-direction: column; gap: 0px; }
+.meta-block b { font-weight: bold; }
+
+.table-wrap { padding: 0 6px 4px; }
+table.rt {
+  border-collapse: collapse;
+  font-size: 8px;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 1100px;
+}
+col.c-acct   { width: 40px; }
+col.c-dept   { width: 50px; }
+col.c-ddesc  { width: 100px; }
+col.c-proj   { width: 58px; }
+col.c-actid  { width: 32px; }
+col.c-init   { width: 32px; }
+col.c-seg    { width: 32px; }
+col.c-site   { width: 24px; }
+col.c-txdate { width: 58px; }
+col.c-txid   { width: 72px; }
+col.c-po     { width: 58px; }
+col.c-inv    { width: 100px; }
+col.c-src    { width: 30px; }
+col.c-desc   { width: 140px; }
+col.c-amt    { width: 62px; }
+
+.rt thead tr.hdr-row th {
+  font-size: 7px;
+  font-weight: bold;
+  text-align: left;
+  padding: 1px 3px;
+  border-bottom: 1px solid #333;
+  vertical-align: bottom;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  background: #fff;
+}
+.rt thead tr.hdr-sub th {
+  font-size: 7px;
+  font-weight: normal;
+  text-align: left;
+  padding: 0 3px 2px;
+  border-bottom: 1px solid #333;
+  vertical-align: top;
+  background: #fff;
+  color: #444;
+  white-space: normal;
+  word-break: break-word;
+}
+.rt thead tr.hdr-row th.r,
+.rt thead tr.hdr-sub th.r { text-align: right; }
+
+.rt tbody td {
+  padding: 0px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  font-size: 7.5px;
+  height: 11px;
+  line-height: 11px;
+  border: none;
+}
+.rt tbody td.r { text-align: right; }
+.rt tbody td.amt-pos { text-align: right; }
+.rt tbody td.amt-neg { text-align: right; }
+
+tr.acct-subtotal td {
+  border-top: 1px solid #333 !important;
+  border-bottom: 1px solid #333 !important;
+  padding: 1px 3px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 8px;
+}
+tr.acct-subtotal td.subtotal-label {
+  text-align: right;
+  font-weight: bold;
+}
+tr.grand-total td {
+  font-weight: bold;
+  border-top: 2px solid #000 !important;
+  border-bottom: 3px double #000 !important;
+  padding: 2px 3px;
+  height: 16px;
+  line-height: 16px;
+  font-size: 8px;
+}
+tr.spacer td { height: 4px; border: none !important; }
+
+.conf-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 9px;
+  color: #444;
+  border-top: 1px solid #ddd;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<div id="report-panel">
+
+
+
+  <div class="top-header">
+    <div class="logo-area">
+      <div class="logo-crown">&#9819;</div>
+      <div class="logo-text">
+        <div class="cu-name">Columbia University</div>
+        <div class="cu-sub">In the City of New York</div>
+      </div>
+    </div>
+    <div class="center-titles">
+      <div class="fds">Financial Data Store</div>
+      <div class="t1">Columbia University</div>
+      <div class="t2">Non-Sponsored Project Financial Report - Detail</div>
+      <div class="t3">As of 04/30/2026</div>
+    </div>
+    <div class="run-info">
+      <div>Run Date: 5/7/2026</div>
+      <div>Run Time: 2:12:10PM</div>
+    </div>
+  </div>
+
+
+
+  <div class="meta-block">
+    <div class="meta-col">
+      <div><b>Report ID:</b> PC_RPT1084</div>
+      <div><b>Project Description:</b> ENG Training</div>
+      <div><b>Project Manager:</b> N/A</div>
+      <div><b>Project Owning Dept:</b> ENG Training</div>
+      <div><b>Project Title:</b> ENG Training</div>
+    </div>
+    <div class="meta-col">
+      <div><b>Project ID:</b> UR012345</div>
+      <div><b>Activity ID:</b> 01 - ENG Training</div>
+      <div><b>Initiative:</b> ALL</div>
+      <div><b>Segment:</b> ALL</div>
+      <div><b>Site:</b> ALL</div>
+    </div>
+    <div class="meta-col" style="margin-left:auto;">
+      <div><b>Project Period:</b> 07/01/2009 - 12/31/2099</div>
+      <div><b>Activity Period:</b> 07/01/2010 - 12/31/2099</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="rt">
+      <colgroup>
+        <col class="c-acct"><col class="c-dept"><col class="c-ddesc">
+        <col class="c-proj"><col class="c-actid"><col class="c-init">
+        <col class="c-seg"><col class="c-site">
+        <col class="c-txdate"><col class="c-txid">
+        <col class="c-po"><col class="c-inv">
+        <col class="c-src"><col class="c-desc"><col class="c-amt">
+      </colgroup>
+      <thead>
+        <tr class="hdr-row">
+          <th>Account</th>
+          <th>Department</th>
+          <th>Department Description</th>
+          <th>Project ID</th>
+          <th>Activity ID</th>
+          <th>Initiative</th>
+          <th>Segment</th>
+          <th>Site</th>
+          <th>Transaction<br>Date</th>
+          <th>Transaction ID</th>
+          <th>PO#</th>
+          <th>Invoice ID or<br>Cash Batch ID / Date</th>
+          <th>Source</th>
+          <th>Description</th>
+          <th class="r">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="txn-body"></tbody>
+    </table>
+  </div>
+
+  <div class="conf-line">
+    <span>Columbia University Proprietary and Confidential</span>
+    <span>Page No. 1</span>
+  </div>
+</div>
+
+<script>
+var TRANSACTIONS = [
+  // 53300
+  { acct:'53300', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/08/2026', txid:'PAY2226417', po:'', inv:'', src:'PAY', desc:'', amt:756.00 },
+  { acct:'53300', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:33117.30 },
+  { acct:'53300', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:6343.12 },
+  { acct:'53300', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2230180', po:'', inv:'', src:'PAY', desc:'', amt:6343.12 },
+  { acct:'53300', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2230180', po:'', inv:'', src:'PAY', desc:'', amt:33117.30 },
+  // 54400
+  { acct:'54400', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'520000', site:'02', txdate:'04/08/2026', txid:'PAY2226417', po:'', inv:'', src:'PAY', desc:'', amt:499.26 },
+  { acct:'54400', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/08/2026', txid:'PAY2226417', po:'', inv:'', src:'PAY', desc:'', amt:190.00 },
+  { acct:'54400', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'520000', site:'02', txdate:'04/19/2026', txid:'PAY2229067', po:'', inv:'', src:'PAY', desc:'', amt:594.75 },
+  { acct:'54400', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'520000', site:'02', txdate:'04/30/2026', txid:'PAY2232941', po:'', inv:'', src:'PAY', desc:'', amt:171.00 },
+  { acct:'54400', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2232941', po:'', inv:'', src:'PAY', desc:'', amt:1516.73 },
+  // 54410
+  { acct:'54410', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/14/2026', txid:'PAY2227433', po:'', inv:'', src:'PAY', desc:'', amt:475.00 },
+  // 59010
+  { acct:'59010', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/08/2026', txid:'PAY2226417', po:'', inv:'', src:'PAY', desc:'', amt:226.80 },
+  { acct:'59010', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:1902.93 },
+  { acct:'59010', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:9935.20 },
+  { acct:'59010', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2230180', po:'', inv:'', src:'PAY', desc:'', amt:9935.20 },
+  // 59020
+  { acct:'59020', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/08/2026', txid:'PAY2226417', po:'', inv:'', src:'PAY', desc:'', amt:30.24 },
+  { acct:'59020', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:253.72 },
+  { acct:'59020', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/15/2026', txid:'PAY2227229', po:'', inv:'', src:'PAY', desc:'', amt:1324.70 },
+  { acct:'59020', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29208', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2230180', po:'', inv:'', src:'PAY', desc:'', amt:1324.70 },
+  { acct:'59020', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/30/2026', txid:'PAY2230180', po:'', inv:'', src:'PAY', desc:'', amt:253.72 },
+  // 61850
+  { acct:'61850', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'520000', site:'67', txdate:'04/01/2026', txid:'APACCR0906', po:'', inv:'', src:'APA', desc:'VV0318819-SUBSCONSCIOUS INC', amt:-121.74 },
+  { acct:'61850', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'520000', site:'21', txdate:'04/13/2026', txid:'V0318819', po:'', inv:'531', src:'AP', desc:'SUBSCONSCIOUS INC', amt:121.74 },
+  // 82005
+  { acct:'82005', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'41813', seg:'520000', site:'20', txdate:'04/01/2026', txid:'APACCR0906', po:'', inv:'', src:'APA', desc:'VV0324005-LANE PRESS INC', amt:-4928.66 },
+  { acct:'82005', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'41813', seg:'520000', site:'20', txdate:'04/03/2026', txid:'V0324005', po:'', inv:'86590APC', src:'AP', desc:'LANE PRESS INC', amt:4928.66 },
+  // 63410
+  { acct:'63410', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'000000', site:'00', txdate:'04/15/2026', txid:'TEL2230450', po:'', inv:'', src:'TEL', desc:'046CTS', amt:411.70 },
+  { acct:'63410', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'00000', seg:'000000', site:'00', txdate:'04/15/2026', txid:'TEL2230450', po:'', inv:'', src:'TEL', desc:'046CTS', amt:170.75 },
+  // 63430
+  { acct:'63430', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'000000', site:'00', txdate:'04/15/2026', txid:'TEL2230450', po:'', inv:'', src:'TEL', desc:'046CTS', amt:81.56 },
+  { acct:'63430', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'000000', site:'00', txdate:'04/15/2026', txid:'TEL2230450', po:'', inv:'', src:'TEL', desc:'046CTS', amt:121.79 },
+  // 64305
+  { acct:'64305', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'000000', site:'00', txdate:'04/15/2026', txid:'V0328080', po:'', inv:'270', src:'AP', desc:'AXL Studios LLC', amt:2650.00 },
+  // 64330
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'8269608_000000000000000029', src:'AP', desc:'WPENGINE.COM', amt:169.78 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'8269608_000000000000000029', src:'AP', desc:'JAMIE', amt:56.31 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'8269608_000000000000000029', src:'AP', desc:'REV.COM', amt:13.75 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'8269608_000000000000000003', src:'AP', desc:'Mailchimp', amt:465.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'8269608_000000000000000003', src:'AP', desc:'AUDIOSOCKET', amt:59.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/10/2026', txid:'07120582', po:'', inv:'WX2229RS8H6R', src:'AP', desc:'STK*Shutterstock', amt:29.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'520000', site:'67', txdate:'04/13/2026', txid:'V0330029', po:'', inv:'WX2229RS8H6R', src:'AP', desc:'Dropbox INC', amt:2880.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125525', po:'', inv:'8287654_000000000000000002', src:'AP', desc:'NOTION LABS, INC.', amt:48.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125547', po:'', inv:'8287654_000000000000000024', src:'AP', desc:'REV.COM', amt:13.50 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125525', po:'', inv:'8287654_000000000000000002', src:'AP', desc:'PADDLE.NET* CHATAI WEB', amt:34.99 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125525', po:'', inv:'8287654_000000000000000002', src:'AP', desc:'ZAPIER.COM/CHARGE', amt:29.99 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125525', po:'', inv:'8287654_000000000000000002', src:'AP', desc:'SPROUT SOCIAL, INC', amt:735.03 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125525', po:'', inv:'8287654_000000000000000002', src:'AP', desc:'ASANA.COM', amt:609.80 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/24/2026', txid:'07131121', po:'', inv:'8300428_000000000000000169', src:'AP', desc:'WEB*BLUEHOST.COM', amt:21.19 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/24/2026', txid:'07133121', po:'', inv:'8300428_000000000000000169', src:'AP', desc:'WPENGINE.COM', amt:18.34 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/28/2026', txid:'07133654', po:'', inv:'8316462_000000000000000082', src:'AP', desc:'LIQUID WEB, LLC', amt:171.61 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/20/2026', txid:'07135132', po:'', inv:'8320080_000000000000000108', src:'AP', desc:'STK*Shutterstock', amt:79.00 },
+  { acct:'64330', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/29/2026', txid:'07135132', po:'', inv:'8320080_000000000000000108', src:'AP', desc:'AIRTABLE.COM/BILL', amt:1649.69 },
+  { acct:'64335', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/17/2026', txid:'07125547', po:'', inv:'8287654_000000000000000024', src:'AP', desc:'WWW.URMA.ORG', amt:50.00 },
+  // 64505
+  { acct:'64505', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'41813', seg:'520000', site:'20', txdate:'04/01/2026', txid:'APACCR0906', po:'', inv:'', src:'APA', desc:'VV0320628-Sturdy Little Boss E', amt:-1500.00 },
+  { acct:'64505', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'41813', seg:'520000', site:'20', txdate:'04/02/2026', txid:'V0322926', po:'', inv:'001', src:'AP', desc:'Sturdy Little Boss Enterprises Inc', amt:1500.00 },
+  { acct:'64505', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'000000', site:'00', txdate:'04/17/2026', txid:'V0328063', po:'CU00130367', inv:'CU1004', src:'AP', desc:'Samuel Benestone', amt:900.00 },
+  // 66115
+  { acct:'66115', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'29214', seg:'520000', site:'67', txdate:'04/17/2026', txid:'V0331837', po:'', inv:'1883133', src:'AP', desc:'Truescreen, Inc.', amt:144.53 },
+  // 66325
+  { acct:'66325', dept:'5201234', ddesc:'ENG Training', proj:'UR012345', act:'01', init:'20204', seg:'520000', site:'67', txdate:'04/28/2026', txid:'07133589', po:'', inv:'8316462_000000000000000017', src:'AP', desc:'HOVER', amt:16.19 },
+];
+
+function fmt(n) {
+  if (n === 0) return '0.00';
+  var abs = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return n < 0 ? '(' + abs + ')' : abs;
+}
+
+function renderTable() {
+  var groups = {}, order = [];
+  for (var i = 0; i < TRANSACTIONS.length; i++) {
+    var tx = TRANSACTIONS[i];
+    if (!groups[tx.acct]) { groups[tx.acct] = []; order.push(tx.acct); }
+    groups[tx.acct].push(tx);
+  }
+  var seen = {}, acctOrder = [];
+  for (var i = 0; i < order.length; i++) {
+    if (!seen[order[i]]) { seen[order[i]] = true; acctOrder.push(order[i]); }
+  }
+
+  var html = '';
+
+  for (var i = 0; i < acctOrder.length; i++) {
+    var acct = acctOrder[i];
+    var rows = groups[acct];
+
+    for (var k = 0; k < rows.length; k++) {
+      var tx = rows[k];
+      var amtClass = tx.amt < 0 ? 'amt-neg' : 'amt-pos';
+      html += '<tr>' +
+        '<td>' + tx.acct + '</td>' +
+        '<td>' + tx.dept + '</td>' +
+        '<td>' + tx.ddesc + '</td>' +
+        '<td>' + tx.proj + '</td>' +
+        '<td>' + tx.act + '</td>' +
+        '<td>' + tx.init + '</td>' +
+        '<td>' + tx.seg + '</td>' +
+        '<td>' + tx.site + '</td>' +
+        '<td>' + tx.txdate + '</td>' +
+        '<td title="' + tx.txid + '">' + tx.txid + '</td>' +
+        '<td>' + tx.po + '</td>' +
+        '<td title="' + tx.inv + '">' + tx.inv + '</td>' +
+        '<td>' + tx.src + '</td>' +
+        '<td title="' + tx.desc + '">' + tx.desc + '</td>' +
+        '<td class="' + amtClass + '">' + fmt(tx.amt) + '</td>' +
+        '</tr>';
+    }
+
+  }
+
+  document.getElementById('txn-body').innerHTML = html;
+}
+
+renderTable();
+</script>
+</body>
+</html>
